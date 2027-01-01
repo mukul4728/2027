@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year</title>
+<meta name="description" content="Open it with the sound on.">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#010409">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy New Year">
+<meta property="og:description" content="Open it with the sound on.">
+<meta property="og:image" content="https://mukul4728.github.io/2027/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304121f'/%3E%3Cpath d='M16 26S5 19.400 5 12.200A5.700 5.700 0 0 1 16 9.700a5.700 5.700 0 0 1 11 2.500C27 19.400 16 26 16 26z' fill='%2355d6ff'/%3E%3C/svg%3E">
+<style>
+html{background:#010409;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:24px;display:grid;place-content:center;justify-items:center;gap:24px;color:#9cc3d6;font:500 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
+p{margin:0;max-width:19em}
+#b{display:flex;gap:15px}
+#b i{width:9px;height:9px;border-radius:50%;background:#0d2a3b;transition:background .35s,box-shadow .35s}
+#b i.on{background:#cdf5ff;box-shadow:0 0 14px 4px rgba(85,214,255,.65)}
+button{font:inherit;color:#04121f;background:#8fe3ff;border:0;border-radius:99px;padding:11px 24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p id="m" role="status">Getting your card ready</p>
+<button id="r" type="button" hidden>Try again</button>
+<noscript><p>Turn on JavaScript to open this card.</p></noscript>
+<script>
+(function(){
+var S=6427824,d=document,m=d.getElementById('m'),b=d.getElementById('b'),r=d.getElementById('r'),dots=b.children;
+var k=(/[A-Za-z0-9]{22}/.exec(location.hash)||/[A-Za-z0-9]{22}/.exec(location.search)||[''])[0];
+var LINK='This link is missing its last part. Tap the full link in the message again.';
+function say(t,again){m.textContent=t;b.hidden=true;r.hidden=!again}
+function bar(f){for(var i=0;i<dots.length;i++)dots[i].className=f*dots.length>i+.5?'on':''}
+r.onclick=function(){location.reload()};
+if(!k)return say(LINK);
+if(!window.fetch||!window.crypto||!crypto.subtle||!window.TextDecoder)return say("This browser can't open it. Try Safari or Chrome.");
+function read(q){
+  if(!q.ok)throw Error(q.status);
+  if(!q.body||!q.body.getReader)return q.arrayBuffer();
+  var R=q.body.getReader(),a=[],n=0;
+  return(function next(){return R.read().then(function(x){
+    if(!x.done){a.push(x.value);n+=x.value.length;bar(n/S);return next()}
+    var u=new Uint8Array(n),o=0;a.forEach(function(c){u.set(c,o);o+=c.length});return u.buffer})})()}
+function open(a){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(k))
+    .then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])})
+    .then(function(K){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(a,0,12)},K,new Uint8Array(a,12))})}
+function show(p){
+  var L=new DataView(p).getUint32(0,true),T=new TextDecoder('utf-8',{ignoreBOM:true}),o=4+L,out=[];
+  JSON.parse(T.decode(new Uint8Array(p,4,L))).forEach(function(s){
+    var u=new Uint8Array(p,o,s[1]),c='';o+=s[1];
+    if(!s[0])return out.push(T.decode(u));
+    for(var i=0;i<u.length;i+=24576)c+=btoa(String.fromCharCode.apply(null,u.subarray(i,i+24576)));
+    out.push(c)});
+  d.open();d.write(out.join(''));d.close()}
+fetch('card.bin?v=5c61a0dd').then(read).then(function(a){
+  return open(a).then(show,function(){say(LINK)})
+},function(){say("It didn't load. Check your internet and try again.",1)});
+})();
+</script>
+</body>
+</html>

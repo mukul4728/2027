@@ -35,7 +35,7 @@ button{font:inherit;color:#04121f;background:#8fe3ff;border:0;border-radius:99px
 <noscript><p>Turn on JavaScript to open this card.</p></noscript>
 <script>
 (function(){
-var S=6427824,d=document,m=d.getElementById('m'),b=d.getElementById('b'),r=d.getElementById('r'),dots=b.children;
+var S=6427877,d=document,m=d.getElementById('m'),b=d.getElementById('b'),r=d.getElementById('r'),dots=b.children;
 var k=(/[A-Za-z0-9]{22}/.exec(location.hash)||/[A-Za-z0-9]{22}/.exec(location.search)||[''])[0];
 var LINK='This link is missing its last part. Tap the full link in the message again.';
 function say(t,again){m.textContent=t;b.hidden=true;r.hidden=!again}
@@ -62,7 +62,7 @@ function show(p){
     for(var i=0;i<u.length;i+=24576)c+=btoa(String.fromCharCode.apply(null,u.subarray(i,i+24576)));
     out.push(c)});
   d.open();d.write(out.join(''));d.close()}
-fetch('card.bin?v=5c61a0dd').then(read).then(function(a){
+fetch('card.bin?v=d34d6854').then(read).then(function(a){
   return open(a).then(show,function(){say(LINK)})
 },function(){say("It didn't load. Check your internet and try again.",1)});
 })();
